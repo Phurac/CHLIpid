@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Câu Hỏi Hóa Sinh - Chuyển Hóa Lipid</title>
+    <style>
+        /* ----------------------- */
+        /* CSS CHO GIAO DIỆN CHUNG */
+        /* ----------------------- */
+        :root {
+            --primary-color: #007bff;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --background-color: #f8f9fa;
+            --card-background: #ffffff;
+            --text-color: #343a40;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            padding: 20px; 
+            background-color: var(--background-color); 
+            color: var(--text-color);
+        }
+        
+        .quiz-container { 
+            max-width: 850px; 
+            margin: auto; 
+            background: var(--card-background); 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+        }
+        
+        h1 { 
+            text-align: center; 
+            color: var(--primary-color); 
+            border-bottom: 3px solid var(--primary-color); 
+            padding-bottom: 15px; 
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        em { 
+            color: #6c757d; 
+            display: block; 
+            text-align: center; 
+            margin-bottom: 30px; 
+            font-style: italic;
+        }
+        
+        /* ------------------- */
+        /* CSS CHO CÂU HỎI */
+        /* ------------------- */
+        .question { 
+            margin-bottom: 25px; 
+            padding: 20px; 
+            border: 1px solid #e9ecef; 
+            border-radius: 8px; 
+            background-color: #ffffff;
+            transition: box-shadow 0.3s;
+        }
+
+        .question:hover {
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.1);
+        }
+
+        .question p { 
+            margin-top: 0; 
+            font-weight: 600; 
+            color: var(--text-color); 
+            font-size: 17px;
+        }
+        
+        .options label { 
+            display: flex; /* Dùng flex để căn chỉnh input và text */
+            align-items: center;
+            margin-bottom: 8px; 
+            cursor: pointer; 
+            padding: 10px; 
+            border-radius: 5px; 
+            transition: background-color 0.2s, color 0.2s;
+            border: 1px solid transparent;
+        }
+        
+        .options label:hover { 
+            background-color: #e9f0f6; 
+        }
+        
+        .options input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--primary-color);
+        }
+        
+        /* ------------------- */
+        /* CSS CHO KẾT QUẢ VÀ GIẢI THÍCH */
+        /* ------------------- */
+
+        /* Đáp án đúng */
+        .options label.correct { 
+            background-color: #d4edda; 
+            color: #155724; 
+            font-weight: bold; 
+            border-color: #c3e6cb;
+        }
+        
+        /* Đáp án sai do người dùng chọn */
+        .options label.checked-incorrect { 
+            background-color: #f8d7da; 
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        
+        /* Phần giải thích */
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            border-left: 5px solid var(--success-color);
+            background-color: #f1f8e9;
+            border-radius: 0 5px 5px 0;
+            font-size: 15px;
+        }
+        .explanation strong {
+            color: var(--success-color);
+        }
+
+        /* ------------------- */
+        /* CSS CHO CÁC NÚT */
+        /* ------------------- */
+        .controls { 
+            text-align: center; 
+            margin-top: 40px; 
+        }
+        
+        .controls button { 
+            padding: 12px 30px; 
+            font-size: 18px; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: background-color 0.3s, transform 0.1s;
+            margin: 0 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .controls button:active {
+            transform: translateY(1px);
+        }
+        
+        #submit-btn { 
+            background-color: var(--success-color); 
+        }
+        #submit-btn:hover { 
+            background-color: #1e7e34; 
+        }
+        
+        #retry-btn { 
+            background-color: var(--primary-color); 
+            display: none; 
+        }
+        #retry-btn:hover { 
+            background-color: #0056b3; 
+        }
+        
+        /* CSS cho phần kết quả */
+        #result { 
+            margin-top: 30px; 
+            padding: 20px; 
+            border-radius: 8px; 
+            font-size: 22px; 
+            font-weight: bold; 
+            text-align: center; 
+            background-color: #fff3cd; 
+            color: #856404;
+            display: none;
+            border: 1px solid #ffeeba;
+        }
+        
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>50 CÂU HỎI NHẬN BIẾT - CHUYỂN HÓA LIPID 🧬</h1>
+    <p><em>(Kiến thức Hóa sinh Cơ bản)</em></p>
+    
+    <form id="lipid-quiz">
+        
+        <div class="question" data-question="q1">
+            <p>1. Thành phần lipid chủ yếu được cung cấp qua thức ăn là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="A"> A. Cholesterol</label>
+                <label><input type="radio" name="q1" value="B"> B. Phospholipid</label>
+                <label><input type="radio" name="q1" value="C"> C. Triglycerid</label>
+                <label><input type="radio" name="q1" value="D"> D. Acid béo tự do</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q2">
+            <p>2. Tốc độ đổi mới lipid ở gan là khoảng bao lâu?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> A. 3 ngày</label>
+                <label><input type="radio" name="q2" value="B"> B. 10 ngày</label>
+                <label><input type="radio" name="q2" value="C"> C. 30 ngày</label>
+                <label><input type="radio" name="q2" value="D"> D. 60 ngày</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q3">
+            <p>3. Vì sao lipid cần phải được nhũ tương hóa trước khi tiêu hóa?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> A. Để hoạt hóa lipase dạ dày</label>
+                <label><input type="radio" name="q3" value="B"> B. Để trung hòa pH ruột</label>
+                <label><input type="radio" name="q3" value="C"> C. Vì lipid không tan trong nước, làm tăng diện tiếp xúc với enzym tiêu hóa.</label>
+                <label><input type="radio" name="q3" value="D"> D. Để tạo điều kiện cho cholesterol được hấp thu.</label>
+            </div>
+        </div>
+        
+        <div class="question" data-question="q4">
+            <p>4. Tác nhân chính thực hiện quá trình nhũ tương hóa lipid là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A"> A. Lipase tuyến tụy</label>
+                <label><input type="radio" name="q4" value="B"> B. Phospholipid</label>
+                <label><input type="radio" name="q4" value="C"> C. Cholesterol</label>
+                <label><input type="radio" name="q4" value="D"> D. Acid mật (ở dạng muối mật)</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q5">
+            <p>5. Ngoài nhũ tương hóa, acid mật còn có tác dụng gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A"> A. Thủy phân Triglycerid</label>
+                <label><input type="radio" name="q5" value="B"> B. Tổng hợp Chylomicron</label>
+                <label><input type="radio" name="q5" value="C"> C. Hoạt hóa các lipase</label>
+                <label><input type="radio" name="q5" value="D"> D. Tổng hợp Cholesterol</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q6">
+            <p>6. Sự tiêu hóa lipid ở dạ dày ở người lớn có ý nghĩa như thế nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="A"> A. Chiếm 50% tổng lượng lipid tiêu hóa</label>
+                <label><input type="radio" name="q6" value="B"> B. Là giai đoạn quan trọng nhất</label>
+                <label><input type="radio" name="q6" value="C"> C. Không đáng kể.</label>
+                <label><input type="radio" name="q6" value="D"> D. Chỉ xảy ra khi có sự hoạt hóa của muối mật</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q7">
+            <p>7. Lipase tuyến tụy tác dụng đặc hiệu lên liên kết este ở vị trí nào của phân tử triglycerid?</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="A"> A. C2</label>
+                <label><input type="radio" name="q7" value="B"> B. C2 và C3</label>
+                <label><input type="radio" name="q7" value="C"> C. C1 và C3</label>
+                <label><input type="radio" name="q7" value="D"> D. C1 và C2</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q8">
+            <p>8. Sản phẩm thủy phân không hoàn toàn của triglycerid ở hành tá tràng bao gồm những chất nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="A"> A. Acid béo và Glycerol</label>
+                <label><input type="radio" name="q8" value="B"> B. Acid béo và Diglycerid</label>
+                <label><input type="radio" name="q8" value="C"> C. TG, DG, MG, acid béo và glycerol</label>
+                <label><input type="radio" name="q8" value="D"> D. Cholesterol và Acid béo</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q9">
+            <p>9. Phospholipase A1 thủy phân liên kết este ở vị trí nào của phospholipid?</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="A"> A. C2</label>
+                <label><input type="radio" name="q9" value="B"> B. Nhóm Phosphodieste</label>
+                <label><input type="radio" name="q9" value="C"> C. C1</label>
+                <label><input type="radio" name="q9" value="D"> D. Nhóm đầu base nitơ</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q10">
+            <p>10. Phospholipase A2 thủy phân liên kết este ở vị trí nào của phospholipid và thường thấy ở đâu?</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="A"> A. C1, có trong lysosom</label>
+                <label><input type="radio" name="q10" value="B"> B. Nhóm Phosphodieste, có trong tế bào niêm mạc ruột</label>
+                <label><input type="radio" name="q10" value="C"> C. C2, có trong dịch tụy và nọc rắn.</label>
+                <label><input type="radio" name="q10" value="D"> D. C3, có trong dịch mật</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q11">
+            <p>11. Dưới tác dụng của PLA1 hoặc PLA2, phospholipid sẽ chuyển thành chất nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q11" value="A"> A. Glycerol</label>
+                <label><input type="radio" name="q11" value="B"> B. Diglycerid</label>
+                <label><input type="radio" name="q11" value="C"> C. Acid béo tự do</label>
+                <label><input type="radio" name="q11" value="D"> D. Lysophospholipid</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q12">
+            <p>12. Enzym nào thủy phân cholesteroleste thành cholesterol và acid béo?</p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="A"> A. Lipase</label>
+                <label><input type="radio" name="q12" value="B"> B. Phospholipase</label>
+                <label><input type="radio" name="q12" value="C"> C. LCAT</label>
+                <label><input type="radio" name="q12" value="D"> D. Cholesterolesterase</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q13">
+            <p>13. Glycerol và acid béo chuỗi ngắn được hấp thu theo con đường nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q13" value="A"> A. Theo hệ bạch mạch</label>
+                <label><input type="radio" name="q13" value="B"> B. Tạo thành chylomicron</label>
+                <label><input type="radio" name="q13" value="C"> C. Trực tiếp qua tĩnh mạch cửa đến gan.</label>
+                <label><input type="radio" name="q13" value="D"> D. Hấp thu qua màng ruột dưới dạng Micell</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q14">
+            <p>14. Acid béo chuỗi dài và monoglycerid được hấp thu và chuyển hóa thành gì trước khi vào bạch mạch?</p>
+            <div class="options">
+                <label><input type="radio" name="q14" value="A"> A. Tạo thành Acid Phosphatidic rồi vào máu</label>
+                <label><input type="radio" name="q14" value="B"> B. Tổng hợp lại thành Triglycerid, rồi tạo thành Chylomicron.</label>
+                <label><input type="radio" name="q14" value="C"> C. Tổng hợp thành Phospholipid rồi vào bạch mạch</label>
+                <label><input type="radio" name="q14" value="D"> D. Tổng hợp thành Cholesteroleste rồi vào tĩnh mạch cửa</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q15">
+            <p>15. Hạt lipoprotein nào được tạo ra ở tế bào niêm mạc ruột non sau khi hấp thu lipid thức ăn?</p>
+            <div class="options">
+                <label><input type="radio" name="q15" value="A"> A. VLDL</label>
+                <label><input type="radio" name="q15" value="B"> B. LDL</label>
+                <label><input type="radio" name="q15" value="C"> C. HDL</label>
+                <label><input type="radio" name="q15" value="D"> D. Chylomicron (CM)</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q16">
+            <p>16. Thành phần lipid chiếm tỷ lệ cao nhất trong chylomicron là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q16" value="A"> A. Cholesteroleste</label>
+                <label><input type="radio" name="q16" value="B"> B. Phospholipid</label>
+                <label><input type="radio" name="q16" value="C"> C. Triglycerid (khoảng 88%)</label>
+                <label><input type="radio" name="q16" value="D"> D. Cholesterol tự do</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q17">
+            <p>17. Apolipoprotein nào là đặc trưng của Chylomicron?</p>
+            <div class="options">
+                <label><input type="radio" name="q17" value="A"> A. Apo A-I</label>
+                <label><input type="radio" name="q17" value="B"> B. Apo B-100</label>
+                <label><input type="radio" name="q17" value="C"> C. Apo E</label>
+                <label><input type="radio" name="q17" value="D"> D. Apo B-48</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q18">
+            <p>18. Enzym nào thủy phân Triglycerid trong chylomicron ở mao mạch tổ chức?</p>
+            <div class="options">
+                <label><input type="radio" name="q18" value="A"> A. Lipase dạ dày</label>
+                <label><input type="radio" name="q18" value="B"> B. Lipase tuyến tụy</label>
+                <label><input type="radio" name="q18" value="C"> C. Lipoprotein lipase (LPL)</label>
+                <label><input type="radio" name="q18" value="D"> D. Cholesterolesterase</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q19">
+            <p>19. Apolipoprotein nào hoạt hóa enzym Lipoprotein lipase (LPL)?</p>
+            <div class="options">
+                <label><input type="radio" name="q19" value="A"> A. Apo B-48</label>
+                <label><input type="radio" name="q19" value="B"> B. Apo A-I</label>
+                <label><input type="radio" name="q19" value="C"> C. Apo E</label>
+                <label><input type="radio" name="q19" value="D"> D. Apo C-II</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q20">
+            <p>20. Quá trình thoái hóa glycerol cung cấp khoảng bao nhiêu phần trăm năng lượng do quá trình oxy hóa?</p>
+            <div class="options">
+                <label><input type="radio" name="q20" value="A"> A. 1%</label>
+                <label><input type="radio" name="q20" value="B"> B. 5%</label>
+                <label><input type="radio" name="q20" value="C"> C. 10%</label>
+                <label><input type="radio" name="q20" value="D"> D. 25%</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q21">
+            <p>21. Enzym nào xúc tác cho phản ứng chuyển glycerol thành glycerol 3-phosphat?</p>
+            <div class="options">
+                <label><input type="radio" name="q21" value="A"> A. Triose-phosphat dehydrogenase</label>
+                <label><input type="radio" name="q21" value="B"> B. Glycerolkinase</label>
+                <label><input type="radio" name="q21" value="C"> C. Glycerol 3-phosphatdehydrogenase</label>
+                <label><input type="radio" name="q21" value="D"> D. Isomerase</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q22">
+            <p>22. Sản phẩm trực tiếp của quá trình khử hydro glycerol 3-phosphat là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q22" value="A"> A. Glyceraldehyd 3-phosphat (GAP)</label>
+                <label><input type="radio" name="q22" value="B"> B. Pyruvat</label>
+                <label><input type="radio" name="q22" value="C"> C. Dioxyacetonphosphat (DAP)</label>
+                <label><input type="radio" name="q22" value="D"> D. Phosphoenolpyruvat</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q23">
+            <p>23. Glyceraldehyd 3-phosphat (GAP) tiếp tục chuyển hóa theo con đường nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q23" value="A"> A. Tổng hợp acid béo</label>
+                <label><input type="radio" name="q23" value="B"> B. Tổng hợp Cholesterol</label>
+                <label><input type="radio" name="q23" value="C"> C. Đường phân hoặc tân tạo glycogen.</label>
+                <label><input type="radio" name="q23" value="D"> D. Tạo thể cetonic</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q24">
+            <p>24. Kiểu thoái hóa acid béo chủ yếu xảy ra trong cơ thể được gọi là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q24" value="A"> A. Alpha-oxy hóa</label>
+                <label><input type="radio" name="q24" value="B"> B. Gamma-oxy hóa</label>
+                <label><input type="radio" name="q24" value="C"> C. Omega-oxy hóa</label>
+                <label><input type="radio" name="q24" value="D"> D. Beta-oxy hóa</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q25">
+            <p>25. Trong mỗi chu trình Beta-oxy hóa, acid béo bị cắt ngắn đi một mẫu gồm bao nhiêu nguyên tử carbon?</p>
+            <div class="options">
+                <label><input type="radio" name="q25" value="A"> A. 1 carbon</label>
+                <label><input type="radio" name="q25" value="B"> B. 2 carbon (dưới dạng AcetylCoA)</label>
+                <label><input type="radio" name="q25" value="C"> C. 3 carbon (dưới dạng PropionylCoA)</label>
+                <label><input type="radio" name="q25" value="D"> D. 4 carbon</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q26">
+            <p>26. Nơi xảy ra quá trình Beta-oxy hóa acid béo trong tế bào là ở đâu?</p>
+            <div class="options">
+                <label><input type="radio" name="q26" value="A"> A. Bào tương</label>
+                <label><input type="radio" name="q26" value="B"> B. Lưới nội chất</label>
+                <label><input type="radio" name="q26" value="C"> C. Ty thể</label>
+                <label><input type="radio" name="q26" value="D"> D. Lysosom</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q27">
+            <p>27. Để vận chuyển vào ty thể, acid béo cần được hoạt hóa để tạo thành dạng nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q27" value="A"> A. Fatty Acyl-Carnitin</label>
+                <label><input type="radio" name="q27" value="B"> B. Fatty Acyl-AMP</label>
+                <label><input type="radio" name="q27" value="C"> C. AcylCoA</label>
+                <label><input type="radio" name="q27" value="D"> D. Acyl-Phosphate</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q28">
+            <p>28. Phân tử nào cần thiết để vận chuyển AcylCoA mạch dài qua màng ty thể?</p>
+            <div class="options">
+                <label><input type="radio" name="q28" value="A"> A. Apolipoprotein</label>
+                <label><input type="radio" name="q28" value="B"> B. Thiolase</label>
+                <label><input type="radio" name="q28" value="C"> C. CoASH</label>
+                <label><input type="radio" name="q28" value="D"> D. Carnitin</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q29">
+            <p>29. Enzym nào xúc tác cho sự hình thành Acylcarnitin từ AcylCoA và Carnitin ở màng ngoài ty thể?</p>
+            <div class="options">
+                <label><input type="radio" name="q29" value="A"> A. Carnitin-acyl transferase II (CPT II)</label>
+                <label><input type="radio" name="q29" value="B"> B. Carnitin-acyl transferase I (CPT I)</label>
+                <label><input type="radio" name="q29" value="C"> C. Thiolase</label>
+                <label><input type="radio" name="q29" value="D"> D. AcylCoA Dehydrogenase</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q30">
+            <p>30. Một vòng Beta-oxy hóa acid béo bao gồm bao nhiêu phản ứng?</p>
+            <div class="options">
+                <label><input type="radio" name="q30" value="A"> A. 2 phản ứng</label>
+                <label><input type="radio" name="q30" value="B"> B. 3 phản ứng</label>
+                <label><input type="radio" name="q30" value="C"> C. 4 phản ứng</label>
+                <label><input type="radio" name="q30" value="D"> D. 5 phản ứng</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q31">
+            <p>31. Sản phẩm của một vòng Beta-oxy hóa acid béo là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q31" value="A"> A. AcetylCoA, FAD, NAD⁺</label>
+                <label><input type="radio" name="q31" value="B"> B. 1 AcetylCoA, 1 FADH₂, 1 NADH+H⁺</label>
+                <label><input type="radio" name="q31" value="C"> C. 2 AcetylCoA, 1 ATP</label>
+                <label><input type="radio" name="q31" value="D"> D. AcetylCoA, ATP, NADH</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q32">
+            <p>32. Phản ứng thứ tư (cắt mạch) trong Beta-oxy hóa được xúc tác bởi enzym nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q32" value="A"> A. EnoylCoA Hydratase</label>
+                <label><input type="radio" name="q32" value="B"> B. AcylCoA Dehydrogenase</label>
+                <label><input type="radio" name="q32" value="C"> C. HydroxyacylCoA Dehydrogenase</label>
+                <label><input type="radio" name="q32" value="D"> D. Thiolase</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q33">
+            <p>33. Phân tử FADH₂ được tạo ra trong phản ứng nào của Beta-oxy hóa?</p>
+            <div class="options">
+                <label><input type="radio" name="q33" value="A"> A. Phản ứng cắt mạch</label>
+                <label><input type="radio" name="q33" value="B"> B. Phản ứng Hydrat hóa</label>
+                <label><input type="radio" name="q33" value="C"> C. Phản ứng oxy hóa lần 1 (khử bão hòa)</label>
+                <label><input type="radio" name="q33" value="D"> D. Phản ứng oxy hóa lần 2 (khử Hydroxyl)</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q34">
+            <p>34. Phân tử NADH+H⁺ được tạo ra trong phản ứng nào của Beta-oxy hóa?</p>
+            <div class="options">
+                <label><input type="radio" name="q34" value="A"> A. Phản ứng cắt mạch</label>
+                <label><input type="radio" name="q34" value="B"> B. Phản ứng Hydrat hóa</label>
+                <label><input type="radio" name="q34" value="C"> C. Phản ứng oxy hóa lần 1 (khử bão hòa)</label>
+                <label><input type="radio" name="q34" value="D"> D. Phản ứng oxy hóa lần 2 (khử Hydroxyl)</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q35">
+            <p>35. Để thoái hóa hoàn toàn một phân tử PalmitoylCoA (16 carbon) cần trải qua bao nhiêu vòng Beta-oxy hóa?</p>
+            <div class="options">
+                <label><input type="radio" name="q35" value="A"> A. 8 vòng</label>
+                <label><input type="radio" name="q35" value="B"> B. 9 vòng</label>
+                <label><input type="radio" name="q35" value="C"> C. 6 vòng</label>
+                <label><input type="radio" name="q35" value="D"> D. 7 vòng</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q36">
+            <p>36. Một acid béo bão hòa có 2n carbon sẽ tạo ra bao nhiêu phân tử AcetylCoA khi thoái hóa hoàn toàn?</p>
+            <div class="options">
+                <label><input type="radio" name="q36" value="A"> A. 2n-1 phân tử</label>
+                <label><input type="radio" name="q36" value="B"> B. 2n phân tử</label>
+                <label><input type="radio" name="q36" value="C"> C. n-1 phân tử</label>
+                <label><input type="radio" name="q36" value="D"> D. n phân tử</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q37">
+            <p>37. Tổng số ATP thu được khi thoái hóa hoàn toàn một phân tử Acid Palmitic (16C) là bao nhiêu?</p>
+            <div class="options">
+                <label><input type="radio" name="q37" value="A"> A. 96 ATP</label>
+                <label><input type="radio" name="q37" value="B"> B. 108 ATP</label>
+                <label><input type="radio" name="q37" value="C"> C. 129 ATP</label>
+                <label><input type="radio" name="q37" value="D"> D. 147 ATP</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q38">
+            <p>38. Hiệu suất năng lượng của lipid trong cơ thể khoảng bao nhiêu?</p>
+            <div class="options">
+                <label><input type="radio" name="q38" value="A"> A. 20%</label>
+                <label><input type="radio" name="q38" value="B"> B. 30%</label>
+                <label><input type="radio" name="q38" value="C"> C. 40%</label>
+                <label><input type="radio" name="q38" value="D"> D. 50%</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q39">
+            <p>39. AcetylCoA được tạo ra từ Beta-oxy hóa có thể được chuyển hóa tiếp tục thành nhóm chất nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q39" value="A"> A. Chu trình Ure</label>
+                <label><input type="radio" name="q39" value="B"> B. Tổng hợp Acid Amin</label>
+                <label><input type="radio" name="q39" value="C"> C. Thể cetonic</label>
+                <label><input type="radio" name="q39" value="D"> D. Chu trình Pentose</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q40">
+            <p>40. Ba chất chính thuộc nhóm thể cetonic là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q40" value="A"> A. Pyruvat, Lactat, Acetaldehyd</label>
+                <label><input type="radio" name="q40" value="B"> B. MalonylCoA, AcylCoA, AcetylCoA</label>
+                <label><input type="radio" name="q40" value="C"> C. Acetoacetat, Beta-Hydroxybutirat và Aceton</label>
+                <label><input type="radio" name="q40" value="D"> D. Acid béo, Triglycerid, Glycerol</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q41">
+            <p>41. Thể cetonic được tạo ra chủ yếu ở cơ quan nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q41" value="A"> A. Cơ bắp</label>
+                <label><input type="radio" name="q41" value="B"> B. Thận</label>
+                <label><input type="radio" name="q41" value="C"> C. Gan</label>
+                <label><input type="radio" name="q41" value="D"> D. Mô thần kinh</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q42">
+            <p>42. Cơ quan nào KHÔNG sử dụng thể cetonic làm nguồn năng lượng?</p>
+            <div class="options">
+                <label><input type="radio" name="q42" value="A"> A. Cơ tim</label>
+                <label><input type="radio" name="q42" value="B"> B. Cơ xương</label>
+                <label><input type="radio" name="q42" value="C"> C. Gan</label>
+                <label><input type="radio" name="q42" value="D"> D. Vỏ thận</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q43">
+            <p>43. Trong quá trình thoái hóa triglycerid ở mô mỡ, chất nào bị thủy phân tương đối chậm?</p>
+            <div class="options">
+                <label><input type="radio" name="q43" value="A"> A. Triglycerid</label>
+                <label><input type="radio" name="q43" value="B"> B. Diglycerid</label>
+                <label><input type="radio" name="q43" value="C"> C. Beta-monoglycerid (2-monoglycerid)</label>
+                <label><input type="radio" name="q43" value="D"> D. Acid béo tự do</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q44">
+            <p>44. Enzym nào có khả năng thủy phân liên kết este ở C2 của glycerophospholipid?</p>
+            <div class="options">
+                <label><input type="radio" name="q44" value="A"> A. Phospholipase C</label>
+                <label><input type="radio" name="q44" value="B"> B. Phospholipase D</label>
+                <label><input type="radio" name="q44" value="C"> C. Phospholipase A₂</label>
+                <label><input type="radio" name="q44" value="D"> D. Phospholipase A₁</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q45">
+            <p>45. Hai acid béo nào được gọi là acid béo cần thiết vì cơ thể động vật có vú không tổng hợp được?</p>
+            <div class="options">
+                <label><input type="radio" name="q45" value="A"> A. Acid Palmitic và Acid Oleic</label>
+                <label><input type="radio" name="q45" value="B"> B. Acid Stearic và Acid Palmitoleic</label>
+                <label><input type="radio" name="q45" value="C"> C. Acid linoleic và Acid linolenic</label>
+                <label><input type="radio" name="q45" value="D"> D. Acid Arachidonic và Acid Oleic</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q46">
+            <p>46. Chất nào là chất trung gian quan trọng trong sinh tổng hợp Triglycerid và Phospholipid?</p>
+            <div class="options">
+                <label><input type="radio" name="q46" value="A"> A. Glycerol</label>
+                <label><input type="radio" name="q46" value="B"> B. Monoglycerid</label>
+                <label><input type="radio" name="q46" value="C"> C. Diglycerid</label>
+                <label><input type="radio" name="q46" value="D"> D. Acid Phosphatidic</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q47">
+            <p>47. Cholesterol thức ăn được vận chuyển từ ruột non vào máu dưới dạng lipoprotein nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q47" value="A"> A. VLDL</label>
+                <label><input type="radio" name="q47" value="B"> B. LDL</label>
+                <label><input type="radio" name="q47" value="C"> C. HDL</label>
+                <label><input type="radio" name="q47" value="D"> D. Chylomicron</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q48">
+            <p>48. Lipoprotein nào được mệnh danh là cholesterol "xấu" và tham gia vào sự phát triển mảng xơ vữa động mạch?</p>
+            <div class="options">
+                <label><input type="radio" name="q48" value="A"> A. VLDL</label>
+                <label><input type="radio" name="q48" value="B"> B. LDL (Low density lipoprotein)</label>
+                <label><input type="radio" name="q48" value="C"> C. HDL (High density lipoprotein)</label>
+                <label><input type="radio" name="q48" value="D"> D. Chylomicron</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q49">
+            <p>49. Enzym nào xúc tác phản ứng este hóa cholesterol ở huyết tương (chuyển acid béo từ Lecithin sang Cholesterol)?</p>
+            <div class="options">
+                <label><input type="radio" name="q49" value="A"> A. ACAT (AcylCoA cholesterol acyl transferase)</label>
+                <label><input type="radio" name="q49" value="B"> B. Cholesterolesterase</label>
+                <label><input type="radio" name="q49" value="C"> C. Lipoprotein lipase</label>
+                <label><input type="radio" name="q49" value="D"> D. LCAT (Lecithin cholesterol acyl transferase)</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q50">
+            <p>50. Lipoprotein nào vận chuyển cholesterol từ các tế bào ngoại vi về gan để tạo acid mật và đào thải (ngược) ra ngoài?</p>
+            <div class="options">
+                <label><input type="radio" name="q50" value="A"> A. VLDL</label>
+                <label><input type="radio" name="q50" value="B"> B. LDL</label>
+                <label><input type="radio" name="q50" value="C"> C. HDL (High density lipoprotein)</label>
+                <label><input type="radio" name="q50" value="D"> D. Chylomicron</label>
+            </div>
+        </div>
+
+        <div id="result" style="display: none;"></div>
+
+        <div class="controls">
+            <button type="submit" id="submit-btn">Nộp bài & Chấm điểm</button>
+            <button type="button" id="retry-btn">Làm lại</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // ------------------------------------------------------------------
+    // KHAI BÁO ĐÁP ÁN ĐÚNG VÀ GIẢI THÍCH
+    // ------------------------------------------------------------------
+    const correctAnswers = {
+        q1: "C", q2: "B", q3: "C", q4: "D", q5: "C", 
+        q6: "C", q7: "C", q8: "C", q9: "C", q10: "C", 
+        q11: "D", q12: "D", q13: "C", q14: "B", q15: "D", 
+        q16: "C", q17: "D", q18: "C", q19: "D", q20: "B", 
+        q21: "B", q22: "C", q23: "C", q24: "D", q25: "B", 
+        q26: "C", q27: "C", q28: "D", q29: "B", q30: "C", 
+        q31: "B", q32: "D", q33: "C", q34: "D", q35: "D", 
+        q36: "D", q37: "C", q38: "C", q39: "C", q40: "C", 
+        q41: "C", q42: "C", q43: "C", q44: "C", q45: "C", 
+        q46: "D", q47: "D", q48: "B", q49: "D", q50: "C"
+    };
+
+    const explanations = {
+        q1: "Lipid được cung cấp qua thức ăn chủ yếu là **Triglycerid** (chiếm khoảng 90-95% tổng lượng lipid).",
+        q2: "Tốc độ đổi mới lipid trong cơ thể là hằng định. Ở gan, lipid được đổi mới khá nhanh, khoảng **10 ngày**.",
+        q3: "Lipid là chất **kỵ nước** (không tan trong nước). Quá trình nhũ tương hóa giúp tạo ra các hạt nhỏ hơn để tăng diện tích tiếp xúc với enzyme tiêu hóa (lipase).",
+        q4: "Quá trình nhũ tương hóa được thực hiện bởi các chất hoạt động bề mặt có trong dịch mật, chủ yếu là **Acid mật (muối mật)**.",
+        q5: "Acid mật có hai chức năng chính: **nhũ tương hóa** lipid và **hoạt hóa** các enzyme tiêu hóa lipid, đặc biệt là Lipase tuyến tụy.",
+        q6: "Ở người trưởng thành, sự tiêu hóa lipid ở dạ dày (bằng lipase lưỡi/dạ dày) là **không đáng kể** do lipid chưa được nhũ tương hóa.",
+        q7: "Lipase tuyến tụy có tính đặc hiệu cao, chỉ thủy phân liên kết este ở vị trí **C1 và C3** của Triglycerid, tạo ra 2-Monoglycerid và 2 Acid béo tự do.",
+        q8: "Sản phẩm của quá trình thủy phân lipid không hoàn toàn ở ruột non bao gồm **TG, DG, MG, acid béo và glycerol** (tuy nhiên, 2-Monoglycerid và Acid béo là sản phẩm chính để hấp thu).",
+        q9: "Phospholipase A1 thủy phân liên kết este ở vị trí **C1** của Glycerophospholipid.",
+        q10: "Phospholipase A2 thủy phân liên kết este ở vị trí **C2** của Phospholipid, tạo ra **Lysophospholipid** và **Acid béo**. Nó có trong dịch tụy và nọc rắn.",
+        q11: "Dưới tác dụng của PLA1 hoặc PLA2, Phospholipid bị cắt 1 acid béo, chuyển thành **Lysophospholipid** (Lysophosphatidylcholin, còn gọi là Lysolecithin).",
+        q12: "**Cholesterolesterase** (Enzyme của tuyến tụy) là enzyme chuyên biệt thủy phân liên kết este trong Cholesteroleste thành Cholesterol tự do và Acid béo tự do.",
+        q13: "**Glycerol** và **Acid béo chuỗi ngắn** (dưới 10-12 carbon) có thể tan trong nước và được hấp thu trực tiếp vào tĩnh mạch cửa (máu) để đến Gan.",
+        q14: "Acid béo chuỗi dài và Monoglycerid sau khi hấp thu vào tế bào niêm mạc ruột sẽ được tổng hợp lại thành **Triglycerid**, sau đó tạo thành **Chylomicron**.",
+        q15: "**Chylomicron** (CM) là hạt lipoprotein lớn nhất, được tổng hợp ở ruột non để vận chuyển lipid ngoại sinh (từ thức ăn) vào hệ bạch mạch.",
+        q16: "Chylomicron có thành phần chủ yếu là lipid ngoại sinh, trong đó **Triglycerid** chiếm tỷ lệ cao nhất (khoảng 88%).",
+        q17: "**Apo B-48** là Apolipoprotein đặc trưng, được tổng hợp và mang theo bởi Chylomicron, nó không được tìm thấy ở bất kỳ hạt lipoprotein nào khác.",
+        q18: "**Lipoprotein lipase (LPL)** là enzyme gắn trên thành mao mạch ở mô mỡ và cơ, có nhiệm vụ thủy phân TG trong CM và VLDL.",
+        q19: "Enzyme Lipoprotein lipase (LPL) được hoạt hóa bởi **Apo C-II**, một apolipoprotein mà CM (và VLDL) nhận được từ HDL.",
+        q20: "Quá trình thoái hóa glycerol (chuyển thành DAP/GAP, rồi vào đường phân) chỉ đóng góp khoảng **5%** năng lượng toàn phần từ lipid.",
+        q21: "**Glycerolkinase** là enzyme xúc tác phản ứng Glycerol + ATP → Glycerol 3-phosphat + ADP. Enzyme này chủ yếu có ở Gan.",
+        q22: "Glycerol 3-phosphat được oxy hóa thành **Dioxyacetonphosphat (DAP)**, là một chất trung gian của đường phân và tân tạo đường.",
+        q23: "DAP và GAP là chất trung gian chung của chuyển hóa, chúng có thể đi vào **Đường phân** để tạo năng lượng hoặc đi theo chiều ngược lại để **tân tạo đường** (glucid).",
+        q24: "Kiểu thoái hóa acid béo chủ yếu và tạo ra lượng năng lượng lớn nhất là **Beta-oxy hóa**, xảy ra trong ty thể.",
+        q25: "Mỗi chu trình Beta-oxy hóa sẽ cắt acid béo tại carbon beta (carbon thứ 3), giải phóng một mẫu **2 carbon** dưới dạng **AcetylCoA**.",
+        q26: "Quá trình thoái hóa acid béo (Beta-oxy hóa) là một quá trình **hiếu khí** và xảy ra tại **Ty thể**.",
+        q27: "Trước khi vào ty thể, acid béo cần được hoạt hóa ở bào tương thành **AcylCoA** (Fatty Acyl-CoA).",
+        q28: "AcylCoA mạch dài cần phân tử **Carnitin** để tạo thành Acylcarnitin, sau đó được vận chuyển qua màng trong ty thể.",
+        q29: "Sự hình thành Acylcarnitin ở màng ngoài ty thể được xúc tác bởi **Carnitin-acyl transferase I (CPT I)**.",
+        q30: "Một vòng Beta-oxy hóa acid béo gồm **4 phản ứng** cơ bản: Oxy hóa lần 1 (FADH₂), Hydrat hóa, Oxy hóa lần 2 (NADH), và Cắt mạch (Thiolase).",
+        q31: "Sản phẩm của một vòng Beta-oxy hóa là: **1 AcetylCoA**, **1 FADH₂** và **1 NADH+H⁺**.",
+        q32: "Phản ứng cắt mạch, giải phóng AcetylCoA và làm giảm 2 carbon, được xúc tác bởi enzyme **Thiolase**.",
+        q33: "Phân tử FADH₂ được tạo ra trong phản ứng **oxy hóa lần 1 (khử bão hòa)**, do AcylCoA Dehydrogenase xúc tác.",
+        q34: "Phân tử NADH+H⁺ được tạo ra trong phản ứng **oxy hóa lần 2 (khử Hydroxyl)**, do HydroxyacylCoA Dehydrogenase xúc tác.",
+        q35: "Acid béo 16 carbon (PalmitoylCoA) tạo ra 8 phân tử AcetylCoA, cần số vòng Beta-oxy hóa là n/2 - 1 = 16/2 - 1 = **7 vòng**.",
+        q36: "Acid béo 2n carbon tạo ra **n** AcetylCoA. Ví dụ: 16C tạo ra 16/2 = 8 AcetylCoA.",
+        q37: "Acid Palmitic (16C) tạo ra 7 vòng và 8 AcetylCoA. Tổng ATP thu được là 7 x (2 + 3) + 8 x 12 - 2 = 35 + 96 - 2 = **129 ATP**",
+        q38: "Lipid là nguồn dự trữ năng lượng hiệu quả nhất, cung cấp khoảng **40%** năng lượng cần thiết cho cơ thể.",
+        q39: "Trong điều kiện đói/đái tháo đường, lượng AcetylCoA dư thừa ở gan không thể vào chu trình Krebs (do thiếu OAA) sẽ được chuyển hóa thành **Thể cetonic**.",
+        q40: "Ba chất thuộc nhóm thể cetonic là **Acetoacetat**, **Beta-Hydroxybutirat** và **Aceton**.",
+        q41: "Thể cetonic là nguồn năng lượng dự phòng, được tạo ra chủ yếu ở **Gan** (tế bào gan là nơi duy nhất có đủ enzyme tổng hợp).",
+        q42: "**Gan** là cơ quan sản xuất thể cetonic nhưng **không có enzyme Thiophorase** (Succinyl-CoA: Acetoacetat CoA Transferase) cần thiết để sử dụng chúng.",
+        q43: "Trong quá trình thoái hóa TG ở mô mỡ, enzyme Monoacylglycerol lipase bị ức chế, làm cho **Beta-monoglycerid (2-monoglycerid)** bị thủy phân chậm hơn Diglycerid và Triglycerid.",
+        q44: "Phospholipase A₂ thủy phân liên kết este ở carbon **C2** của Glycerophospholipid, giải phóng Acid béo.",
+        q45: "Cơ thể không tổng hợp được Acid béo có nối đôi tại carbon thứ 3 và 6 trở đi, đó là **Acid linoleic** (omega-6) và **Acid linolenic** (omega-3).",
+        q46: "**Acid Phosphatidic** là chất trung gian quan trọng và là tiền chất chung để tổng hợp cả Triglycerid và Phospholipid.",
+        q47: "Cholesterol thức ăn (lipid ngoại sinh) được vận chuyển từ ruột non vào máu qua hệ bạch mạch dưới dạng **Chylomicron**.",
+        q48: "**LDL** (Low Density Lipoprotein) mang cholesterol từ gan đến các mô ngoại vi. Khi bị oxy hóa, nó dễ bị đại thực bào thu nhận và tạo thành tế bào bọt, dẫn đến **xơ vữa động mạch** (Cholesterol 'xấu').",
+        q49: "**LCAT** (Lecithin cholesterol acyl transferase) là enzyme nằm trong huyết tương, xúc tác phản ứng este hóa cholesterol (chuyển acid béo từ Lecithin sang Cholesterol).",
+        q50: "**HDL** (High Density Lipoprotein - Cholesterol 'tốt') thực hiện chức năng vận chuyển cholesterol **ngược**, đưa cholesterol từ các tế bào ngoại vi về gan để đào thải (tạo acid mật)."
+    };
+
+    const quizForm = document.getElementById('lipid-quiz');
+    const resultDiv = document.getElementById('result');
+    const submitBtn = document.getElementById('submit-btn');
+    const retryBtn = document.getElementById('retry-btn');
+    const questions = document.querySelectorAll('.question');
+    const totalQuestions = questions.length;
+    
+    // Ngăn chặn sự kiện submit mặc định và xử lý chấm điểm
+    quizForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        checkAnswers();
+    });
+
+    // Xử lý sự kiện làm lại
+    retryBtn.addEventListener('click', function() {
+        resetQuiz();
+    });
+
+    /**
+     * Hàm chấm điểm và hiển thị kết quả
+     */
+    function checkAnswers() {
+        let score = 0;
+        let answeredCount = 0;
+        let unansweredCount = 0;
+
+        questions.forEach(questionDiv => {
+            const questionName = questionDiv.getAttribute('data-question');
+            const formElements = quizForm.elements[questionName];
+            const selectedAnswer = formElements.value;
+            const correctAnswer = correctAnswers[questionName];
+            const explanationText = explanations[questionName];
+            
+            // Lấy tất cả các label/input của câu hỏi hiện tại
+            const labels = questionDiv.querySelectorAll('.options label');
+            
+            // Xóa các lớp màu cũ, vô hiệu hóa input
+            labels.forEach(label => {
+                label.classList.remove('correct', 'incorrect', 'checked-incorrect');
+                label.querySelector('input').disabled = true; 
+            });
+
+            // 1. CHẤM ĐIỂM & TÔ MÀU
+            if (selectedAnswer) {
+                answeredCount++;
+                if (selectedAnswer === correctAnswer) {
+                    score++;
+                    // Tô màu xanh lá cho đáp án đúng
+                    questionDiv.querySelector(`input[value="${correctAnswer}"]`).parentElement.classList.add('correct');
+                } else {
+                    // Tô màu đỏ cho đáp án sai do người dùng chọn
+                    questionDiv.querySelector(`input[value="${selectedAnswer}"]`).parentElement.classList.add('checked-incorrect');
+                    // Tô màu xanh lá cho đáp án đúng
+                    questionDiv.querySelector(`input[value="${correctAnswer}"]`).parentElement.classList.add('correct');
+                }
+            } else {
+                unansweredCount++;
+                 // Tô màu xanh lá cho đáp án đúng (nếu chưa trả lời)
+                questionDiv.querySelector(`input[value="${correctAnswer}"]`).parentElement.classList.add('correct');
+            }
+
+            // 2. HIỂN THỊ GIẢI THÍCH
+            // Kiểm tra xem đã có phần giải thích chưa
+            let explanationDiv = questionDiv.querySelector('.explanation');
+            if (!explanationDiv) {
+                explanationDiv = document.createElement('div');
+                explanationDiv.className = 'explanation';
+                questionDiv.appendChild(explanationDiv);
+            }
+            explanationDiv.innerHTML = `<strong>Giải thích:</strong> ${explanationText}`;
+        });
+
+        // 3. HIỂN THỊ KẾT QUẢ CUỐI CÙNG
+        const percentage = (score / totalQuestions) * 10;
+        resultDiv.innerHTML = `
+            🎉 **KẾT QUẢ CỦA BẠN** 🎉
+            <br>
+            Tổng số câu: **${totalQuestions}**
+            <br>
+            Câu trả lời đúng: **${score}**
+            <br>
+            Câu chưa trả lời: **${unansweredCount}**
+            <br>
+            <span style="font-size: 28px; color: ${percentage >= 5 ? '#28a745' : '#dc3545'};">
+                **ĐIỂM SỐ: ${percentage.toFixed(2)} / 10**
+            </span>
+        `;
+        resultDiv.style.display = 'block';
+
+        // Ẩn nút Nộp bài và hiện nút Làm lại
+        submitBtn.style.display = 'none';
+        retryBtn.style.display = 'inline-block';
+    }
+    
+    /**
+     * Hàm đặt lại bài trắc nghiệm
+     */
+    function resetQuiz() {
+        quizForm.reset(); // Xóa các lựa chọn đã chọn
+        resultDiv.style.display = 'none'; // Ẩn kết quả
+        submitBtn.style.display = 'inline-block'; // Hiện nút Nộp bài
+        retryBtn.style.display = 'none'; // Ẩn nút Làm lại
+
+        questions.forEach(questionDiv => {
+            // Xóa phần giải thích
+            const explanationDiv = questionDiv.querySelector('.explanation');
+            if (explanationDiv) {
+                explanationDiv.remove();
+            }
+
+            const labels = questionDiv.querySelectorAll('.options label');
+            // Xóa hết các lớp màu và bật lại input
+            labels.forEach(label => {
+                label.classList.remove('correct', 'incorrect', 'checked-incorrect');
+                label.querySelector('input').disabled = false;
+            });
+        });
+
+        // THÊM: Cuộn trình duyệt về đầu trang
+        window.scrollTo(0, 0);
+    }
+
+</script>
+
+</body>
+</html>
